@@ -83,7 +83,7 @@ function Flow({ steps }: { steps: [string, string][] }) {
 }
 
 export function DataPage() {
-  const s = useStore();
+  const s = useStore(), t = useT();
   const [notice, say] = useNotice();
   const tables: [string, string, string, unknown[]][] = [
     ['tenders', 'id, refNo, title, buyer, type, orgId, text, value, ceiling, securityPercent, minYears, minTurnover, receivedAt, deadline, stage, checklistApprovedAt', 'belongs to one organisation', s.tenders],
@@ -127,7 +127,7 @@ export function DataPage() {
       <Block title="From input to decision"><Flow steps={[['Text', 'A call or message is typed, pasted or loaded.'], ['Fields', 'Agent A finds dates, money and papers.'], ['Rules', 'Up to 3 enabled rules are chosen.'], ['Decision', 'Agent B calculates and cites its rules.'], ['Person', 'A person approves, rejects or overrides.'], ['Log', 'The run and the decision are stored.']]} /></Block>
       <Block title="Consent, storage and deletion">
         <List items={['Consent: enter only text that you have the right to use. Do not enter real personal data in this demo.', 'Location: demo data stays in this browser. Production data stays in the user\'s country or the nearest lawful region.', 'Retention: demo data stays until you reset it. The production default is 24 months, then deletion (assumption).', 'Deletion: deleting a tender on its page removes its raw text, messages, requirements and draft.', 'Blocked storage: the app keeps working, but changes are lost when the page closes.']} />
-        <button className="btn btn-stop w-fit" disabled={!can(s.role, 'reset')} onClick={() => say(resetDemo())}>Reset demo data</button>
+        <button className="btn btn-stop w-fit" disabled={!can(s.role, 'reset')} onClick={() => say(resetDemo())}>{t('Reset demo data')}</button>
       </Block>
     </Page>
   );

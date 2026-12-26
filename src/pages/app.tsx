@@ -123,7 +123,7 @@ export function Tenders() {
           {shown('F1') && reqs.length > 0 && <button className="btn" disabled={!can(s.role, 'decide')} onClick={() => say(approveChecklist(rec.id))}>{t('Approve checklist')}</button>}
           {shown('F5') && ['New', 'Go/No-go'].includes(rec.stage) && <button className="btn" onClick={() => say(requestApproval('gonogo', rec.id))}>{t('Ask for go or no-go')}</button>}
           {can(s.role, 'settings') && (sure === rec.id
-            ? <button className="btn btn-stop" onClick={() => { say(deleteTender(rec.id)); pick(s.tenders.find((x) => x.id !== rec.id)?.id ?? ''); }}>Confirm: delete record and text</button>
+            ? <button className="btn btn-stop" onClick={() => { say(deleteTender(rec.id)); pick(s.tenders.find((x) => x.id !== rec.id)?.id ?? ''); }}>{t('Confirm: delete record and text')}</button>
             : <button className="btn btn-stop" onClick={() => setSure(rec.id)}>{t('Delete tender')}</button>)}
         </div>
       </section>
@@ -177,7 +177,7 @@ export function Drafts() {
       <Picker id={rec.id} onPick={(v) => { setSure(false); pick(v); }} />
       {notice}
       <div className="flex flex-wrap gap-2">
-        {shown('F2') && <button className="btn btn-main" onClick={make}>{sure ? 'Confirm: replace the current draft' : t('Generate draft')}</button>}
+        {shown('F2') && <button className="btn btn-main" onClick={make}>{t(sure ? 'Confirm: replace the current draft' : 'Generate draft')}</button>}
         {shown('F2') && shown('F5') && secs.length > 0 && <button className="btn" onClick={() => say(requestApproval('final', rec.id))}>{t('Ask for final approval')}</button>}
       </div>
       {secs.length ? <><p>{secs.length} sections. <Tag>Rule engine</Tag> <Tag>AI suggestion</Tag></p><div className="grid gap-4 xl:grid-cols-2">{secs.map((x) => <SectionCard key={`${x.id}-${gen}`} x={x} say={say} />)}</div></>

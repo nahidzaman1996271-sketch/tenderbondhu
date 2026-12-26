@@ -24,7 +24,7 @@
   p { max-width: 70ch; }
   :focus-visible { outline: 3px solid #d98200; outline-offset: 2px; }
   a { color: var(--color-brand); text-decoration: underline; text-underline-offset: 3px; }
-  input, select, textarea { background: white; border: 1px solid #7c8d87; border-radius: 6px; padding: .55rem .7rem; min-height: 44px; width: 100%; color: var(--color-ink); }
+  input, select, textarea { background: white; border: 1px solid #7c8d87; border-radius: 6px; padding: .55rem .7rem; min-height: 44px; width: 100%; color: var(--color-ink); font-weight: 400; }
   input[type=checkbox] { width: 22px; min-height: 22px; height: 22px; accent-color: var(--color-brand); }
   th { text-align: left; font-weight: 600; color: var(--color-soft); font-size: .85rem; }
   th, td { padding: .6rem .7rem; border-bottom: 1px solid var(--color-line); vertical-align: top; }

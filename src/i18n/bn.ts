@@ -27,4 +27,13 @@ export const bn: Record<string, string> = {
   'Your role does not allow this action.': 'আপনার ভূমিকায় এই কাজের অনুমতি নেই।', 'An admin has switched this feature off.': 'অ্যাডমিন এই ফিচার বন্ধ রেখেছেন।', Saved: 'সংরক্ষিত হয়েছে',
   'Draft created: 5 sections.': 'খসড়া তৈরি হয়েছে: ৫টি অংশ।', 'Sent for approval.': 'অনুমোদনের জন্য পাঠানো হয়েছে।', 'Checklist approved.': 'তালিকা অনুমোদিত।', 'Write a reason before you reject or override.': 'বাতিল বা বদলানোর আগে কারণ লিখুন।',
   'Try as user': 'ব্যবহারকারী হিসেবে দেখুন', 'Try as admin': 'অ্যাডমিন হিসেবে দেখুন', Next: 'পরের', Back: 'আগের', 'Skip tour': 'ট্যুর বাদ দিন', Finish: 'শেষ', Tracker: 'ট্র্যাকার',
+  Activity: 'কার্যক্রম', 'AI runs': 'এআই রান', 'AI tests': 'এআই পরীক্ষা', 'Build checks': 'বিল্ড যাচাই', 'Turn off': 'বন্ধ করুন', 'Turn on': 'চালু করুন', On: 'চালু', Off: 'বন্ধ', Pass: 'পাস', Fail: 'ফেল', Match: 'মিলেছে', 'No match': 'মেলেনি',
+  Passed: 'উত্তীর্ণ', Failed: 'ব্যর্থ', Working: 'কাজ করছে', 'Not built': 'তৈরি হয়নি', 'Reset demo data': 'ডেমো তথ্য রিসেট', 'Confirm reset': 'রিসেট নিশ্চিত করুন', 'Keep data': 'তথ্য রাখুন', 'Demo data was reset.': 'ডেমো তথ্য রিসেট হয়েছে।',
+  'Confirm: delete record and text': 'নিশ্চিত: রেকর্ড ও লেখা মুছুন', 'Confirm: replace the current draft': 'নিশ্চিত: বর্তমান খসড়া বদলান', 'Previous slide': 'আগের স্লাইড', 'Next slide': 'পরের স্লাইড',
+  'Copy Facebook post': 'ফেসবুক পোস্ট কপি করুন', 'Copy LinkedIn post': 'লিংকডইন পোস্ট কপি করুন', Copied: 'কপি হয়েছে', 'Copy blocked: select the text': 'কপি বন্ধ: লেখা বাছাই করুন',
+  'Analysed.': 'বিশ্লেষণ হয়েছে।', 'Calculated.': 'হিসাব হয়েছে।', 'Saved.': 'সংরক্ষিত হয়েছে।', 'Proof updated.': 'প্রমাণ হালনাগাদ হয়েছে।', 'Tender added.': 'দরপত্র যোগ হয়েছে।', 'Tender deleted.': 'দরপত্র মুছে গেছে।', 'Override saved.': 'বদলানো সিদ্ধান্ত সংরক্ষিত।',
+  'Write or choose a message first.': 'আগে একটি বার্তা লিখুন বা বাছুন।', 'Write a reason for declining.': 'ফিরিয়ে দেওয়ার কারণ লিখুন।', 'Extract the requirements first.': 'আগে শর্ত বের করুন।', 'This request is already waiting for a person.': 'এই অনুরোধ আগে থেকেই অপেক্ষায় আছে।',
+  'Add the missing information before approval (R9).': 'অনুমোদনের আগে বাদ পড়া তথ্য দিন (R9)।', 'The deadline has passed. Submission is blocked (R3).': 'সময়সীমা পার হয়েছে। জমা দেওয়া বন্ধ (R3)।',
+  'Not ready: the score must be 85 or more with no mandatory gap (R7).': 'প্রস্তুত নয়: স্কোর ৮৫ বা বেশি এবং আবশ্যক ঘাটতি শূন্য হতে হবে (R7)।', 'Only a bid at stage Ready can be recorded as Submitted.': 'শুধু "প্রস্তুত" ধাপের বিড জমা হয়েছে বলে লেখা যায়।',
+  'The threshold must be between 0 and 1.': 'সীমা ০ থেকে ১ এর মধ্যে হতে হবে।',
 };

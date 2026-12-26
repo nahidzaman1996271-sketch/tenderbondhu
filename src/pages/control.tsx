@@ -33,15 +33,15 @@ export function Admin() {
             <p><strong className="text-3xl">{s.approvals.filter((a) => a.status === 'Pending').length}</strong> items wait for a person. <Link to="/app/approvals">Decide now</Link></p>
             <p><strong className="text-3xl">{s.audit.filter((a) => a.action.startsWith('AI run')).length}</strong> AI runs in the saved log. Cost: none, because the rule engine runs in this browser.</p>
             <h3>Reset demo data</h3><p className="text-sm">This clears saved records, settings, language and the log in this browser.</p>
-            {sure ? <div className="flex flex-wrap gap-2"><button className="btn btn-stop" onClick={() => { say(resetDemo()); setSure(false); setTh('0.75'); setFeatures({ extraction: true, drafting: true, analysis: true, readiness: true }); }}>Confirm reset</button><button className="btn" onClick={() => setSure(false)}>Keep data</button></div>
-              : <button className="btn btn-stop w-fit" disabled={!can(s.role, 'reset')} onClick={() => setSure(true)}>Reset demo data</button>}
+            {sure ? <div className="flex flex-wrap gap-2"><button className="btn btn-stop" onClick={() => { say(resetDemo()); setSure(false); setTh('0.75'); setFeatures({ extraction: true, drafting: true, analysis: true, readiness: true }); }}>{t('Confirm reset')}</button><button className="btn" onClick={() => setSure(false)}>{t('Keep data')}</button></div>
+              : <button className="btn btn-stop w-fit" disabled={!can(s.role, 'reset')} onClick={() => setSure(true)}>{t('Reset demo data')}</button>}
           </div>
         </Block>
       </div>
       <Block title="Rules">
         <p>A rule that is off is skipped in the next analysis.</p>
         <Table label="Rules" min={760} head={['Rule', 'Text', 'Version', 'State', 'Switch']} rows={s.rules.map((r) => [<strong>{r.id} {r.title[s.lang]}</strong>, r.text[s.lang], r.version, <Tag>{r.enabled ? 'On' : 'Off'}</Tag>,
-          <button className="btn" disabled={!isAdmin} aria-label={`Turn ${r.id} ${r.enabled ? 'off' : 'on'}`} onClick={() => say(toggleRule(r.id))}>{r.enabled ? 'Turn off' : 'Turn on'}</button>])} />
+          <button className="btn" disabled={!isAdmin} aria-label={`Turn ${r.id} ${r.enabled ? 'off' : 'on'}`} onClick={() => say(toggleRule(r.id))}>{t(r.enabled ? 'Turn off' : 'Turn on')}</button>])} />
       </Block>
       <Block title="User roles"><Table label="User roles" min={480} head={['Sample user', 'Role', 'Can']} rows={ROLES.map((r) => [`Sample ${r.toLowerCase()}`, t(r), Object.entries(PERMISSIONS).filter(([, x]) => (x as readonly string[]).includes(r)).map(([k]) => k).join(', ')])} /></Block>
     </Page>
@@ -63,7 +63,7 @@ export function Audit() {
   return (
     <Page title="Audit and quality" intro="Every create, edit, AI run, approval, setting change and reset is listed here with its actor, role, time and values. The newest 500 entries stay in this browser.">
       <div role="tablist" aria-label="Audit views" className="flex flex-wrap gap-2">
-        {TABS.map(([k, n]) => <button key={k} role="tab" aria-selected={tab === k} className={`btn ${tab === k ? 'btn-main' : ''}`} onClick={() => setQ({ tab: k })}>{n}</button>)}
+        {TABS.map(([k, n]) => <button key={k} role="tab" aria-selected={tab === k} className={`btn ${tab === k ? 'btn-main' : ''}`} onClick={() => setQ({ tab: k })}>{t(n)}</button>)}
       </div>
       {tab === 'activity' && <Block title="Activity">
         <label className="grid max-w-md gap-1 text-sm font-semibold">Search the log<input type="search" value={find} onChange={(e) => setFind(e.target.value)} /></label>

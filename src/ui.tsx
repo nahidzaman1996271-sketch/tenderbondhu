@@ -93,13 +93,15 @@ export function RuleLinks({ ids }: { ids: string[] }) {
 }
 
 export function CopyButton({ text, label }: { text: string; label: string }) {
+  const t = useT();
   const [msg, setMsg] = useState(label);
   return <button type="button" className="btn w-fit" onClick={async () => {
     try { await navigator.clipboard.writeText(text); setMsg('Copied'); } catch { setMsg('Copy blocked: select the text'); }
-  }}>{msg}</button>;
+  }}>{t(msg)}</button>;
 }
 
 export function Slides({ slides, label }: { slides: { title: string; body: ReactNode }[]; label: string }) {
+  const t = useT();
   const [i, setI] = useState(0);
   const go = (d: number) => setI((x) => Math.min(slides.length - 1, Math.max(0, x + d)));
   useEffect(() => {
@@ -119,8 +121,8 @@ export function Slides({ slides, label }: { slides: { title: string; body: React
         <div className="grid min-w-0 gap-3 md:text-lg">{slides[i].body}</div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className="btn" onClick={() => go(-1)} disabled={i === 0}>Previous slide</button>
-        <button type="button" className="btn btn-main" onClick={() => go(1)} disabled={i === slides.length - 1}>Next slide</button>
+        <button type="button" className="btn" onClick={() => go(-1)} disabled={i === 0}>{t('Previous slide')}</button>
+        <button type="button" className="btn btn-main" onClick={() => go(1)} disabled={i === slides.length - 1}>{t('Next slide')}</button>
         <span className="text-sm text-soft">The left and right arrow keys also work.</span>
       </div>
     </section>
