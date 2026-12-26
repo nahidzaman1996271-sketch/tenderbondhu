@@ -7,3 +7,6 @@ dist
 .claude
 MASTER_PROMPT.md
 *.log
+
+.vercel
+.env*
