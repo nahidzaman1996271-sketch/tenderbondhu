@@ -1,0 +1,21 @@
+/** Every public route with its main heading. The tests and the browser check use the same list. */
+export const ROUTES: { path: string; nav: string; h1: string; group: 'site' | 'app' }[] = [
+  { path: '/', nav: 'Home', h1: 'Never lose a bid to one missing paper', group: 'site' },
+  { path: '/app', nav: 'Dashboard', h1: 'Bid dashboard', group: 'app' },
+  { path: '/app/tenders', nav: 'Tenders', h1: 'Tenders and requirements', group: 'app' },
+  { path: '/app/drafts', nav: 'Drafts', h1: 'Proposal drafts', group: 'app' },
+  { path: '/app/analyse', nav: 'Analyse', h1: 'Analyse a message', group: 'app' },
+  { path: '/app/readiness', nav: 'Readiness', h1: 'Readiness and tracker', group: 'app' },
+  { path: '/app/approvals', nav: 'Approvals', h1: 'Approvals by a person', group: 'app' },
+  { path: '/features', nav: 'Features', h1: 'Feature claims', group: 'site' },
+  { path: '/demo-user', nav: 'Demo user', h1: 'Try as a sample user', group: 'site' },
+  { path: '/demo-admin', nav: 'Demo admin', h1: 'Try as a sample admin', group: 'site' },
+  { path: '/admin', nav: 'Admin', h1: 'Admin control', group: 'site' },
+  { path: '/data', nav: 'Data', h1: 'Data and privacy', group: 'site' },
+  { path: '/security', nav: 'Security', h1: 'Security and roles', group: 'site' },
+  { path: '/architecture', nav: 'Architecture', h1: 'Architecture and agents', group: 'site' },
+  { path: '/audit', nav: 'Audit', h1: 'Audit and quality', group: 'site' },
+  { path: '/docs', nav: 'Docs', h1: 'User guide and FAQ', group: 'site' },
+  { path: '/presentation', nav: 'Presentation', h1: 'Product presentation', group: 'site' },
+  { path: '/pitchdeck', nav: 'Pitch deck', h1: 'Pitch deck and launch kit', group: 'site' },
+];
